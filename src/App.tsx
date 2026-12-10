@@ -26,7 +26,9 @@ import { formatPace, formatTime } from './data/format';
 import { getActiveSeconds } from './data/timer';
 import { getWeather } from './services/weather';
 import { getRunName } from './services/location';
+import runTrackLogo from './assets/runtrack-logo.jpeg';
 import './App.css';
+import './LoadingScreen.css';
 
 interface LocationError {
   code?: string;
@@ -75,6 +77,8 @@ function App(): ReactElement {
   const [now, setNow] = useState(() => Date.now());
   const [showToast, setShowToast] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
+  const [minimumSplashTimePassed, setMinimumSplashTimePassed] = useState(false);
+  const [splashLogoLoaded, setSplashLogoLoaded] = useState(false);
   const watcherId = useRef<string | null>(null);
 
   useEffect(() => {
@@ -84,6 +88,11 @@ function App(): ReactElement {
   useEffect(() => {
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => setMinimumSplashTimePassed(true), 2000);
+    return () => window.clearTimeout(timeout);
   }, []);
 
   const startRun = () => {
@@ -387,6 +396,18 @@ function App(): ReactElement {
           </IonTabBar>
         </IonTabs>
       </IonReactRouter>
+      {!(minimumSplashTimePassed && splashLogoLoaded) && (
+        <div className="loading-screen" role="status" aria-label="Carregant RunTrack">
+          <img
+            className="loading-screen-logo"
+            src={runTrackLogo}
+            alt=""
+            onLoad={() => setSplashLogoLoaded(true)}
+            onError={() => setSplashLogoLoaded(true)}
+          />
+          <p className="loading-screen-title">RunTrack</p>
+        </div>
+      )}
       <IonToast
         isOpen={showToast}
         message={toastMessage}

@@ -16,6 +16,8 @@
 - APK debug: aprovat i disponible a `entrega/RunTrack-debug.apk`.
 - Compilació iOS: pendent a macOS amb Xcode i CocoaPods.
 - Després de les correccions de fotos i controls, build web: aprovat; sincronització Android: aprovada.
+- Amb el logo a les capçaleres i com a icona, build Android debug: aprovat; sincronització Android/iOS: aprovada. La compilació iOS continua pendent de macOS amb Xcode.
+- Després de substituir la icona i el PNG de capçalera pels nous adjunts, build web i Android debug: aprovats.
 
 ## Proves al mòbil pendent de confirmar
 
@@ -28,3 +30,6 @@
 - [Pendent] Expandir una sortida i veure mapa i foto.
 - [Pendent] Reinstal·lar la versió sincronitzada i verificar que la foto es mostra a l'Historial.
 - [Pendent] Verificar al dispositiu el contrast del títol i la mida/posició dels botons Pausar i Aturar.
+- [Pendent] Confirmar que la pantalla de càrrega dura almenys dos segons i es retira quan el logotip està carregat.
+- [Pendent] Verificar el logotip a les tres capçaleres i la icona del launcher després d'instal·lar l'APK actualitzat.
+- [Pendent] Confirmar al launcher del mòbil que el símbol de l'icona nova queda centrat.

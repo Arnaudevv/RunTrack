@@ -99,6 +99,7 @@
   margin: 0.75rem auto 0;
   font-weight: var(--font-weight-semibold);
   text-transform: none;
+  margin-bottom: 15px;
 }
 
 .run-actions {

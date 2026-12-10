@@ -45,3 +45,5 @@ cd android
 
 L'APK final queda a `android/app/build/outputs/apk/debug/app-debug.apk`.
 La còpia entregable és `entrega/RunTrack-debug.apk`.
+
+La icona de l'aplicació s'obté de `src/assets/app-icon.jpeg`; els recursos Android i iOS es generen centrats a partir d'aquesta imatge. Les capçaleres utilitzen `src/assets/app-header-logo.png`.

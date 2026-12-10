@@ -4,6 +4,7 @@ import type { ReactElement } from 'react';
 import type { Run } from '../data/models';
 import { formatDistance, formatPace, formatTime } from '../data/format';
 import { getActiveSeconds } from '../data/timer';
+import runTrackLogo from '../assets/app-header-logo.png';
 import './SummaryPage.css';
 
 interface SummaryPageProps {
@@ -47,7 +48,8 @@ const SummaryPage = ({ runs }: SummaryPageProps): ReactElement => {
     <IonPage>
     <IonHeader>
       <IonToolbar>
-        <IonTitle>Resum</IonTitle>
+        <IonTitle slot="start">Resum</IonTitle>
+        <img className="app-header-logo" slot="end" src={runTrackLogo} alt="Logotip RunTrack" />
       </IonToolbar>
     </IonHeader>
     <IonContent className="summary-content">

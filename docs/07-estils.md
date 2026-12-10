@@ -22,3 +22,5 @@ No s'han creat colors, radis ni tipus de lletra fora d'aquest fitxer.
 - El mapa actiu només recentra quan el darrer punt surt dels límits visibles; els mapes de l'historial ajusten el zoom a tota la ruta.
 - El títol de la sortida activa és blanc per garantir el contrast amb la superfície fosca.
 - Pausar/Reprendre i Aturar són botons grans, en dues columnes de la mateixa amplada; Pausar/Reprendre va a l'esquerra i Aturar a la dreta.
+- La pantalla inicial de càrrega utilitza el gris `--color-surface-2`, el logotip i el nom RunTrack en blanc amb Poppins.
+- Les capçaleres posen el títol a l'esquerra i `app-header-logo.png` a la dreta, conservant la transparència del PNG.

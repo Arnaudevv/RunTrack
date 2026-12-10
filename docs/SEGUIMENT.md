@@ -90,3 +90,28 @@ Decisions:
 - [IA] S'han mantingut la polilínia persistent, el recentrat només quan cal i el rebuig dels salts impossibles.
 - [IA] El build web i la sincronització Android han acabat correctament.
 - [Alumne] Pendent de validar al mòbil que les rajoles carreguen i el traç actiu es manté estable.
+
+## Pantalla inicial de càrrega
+
+- [Alumne] Ha demanat una pantalla d'inici amb el logotip RunTrack, fons gris i nom de l'app en blanc amb Poppins.
+- [IA] S'ha afegit el logotip a `src/assets` i una capa superposada, sense canviar les rutes ni la inicialització de les pàgines.
+- [IA] La capa es manté almenys dos segons i també espera que el logotip carregui; es retira quan es compleixen ambdues condicions.
+- [IA] S'ha utilitzat `--color-surface-2` com a gris de fons i Poppins 700 per al nom.
+- [Alumne] Pendent de verificar la durada i aparença en mòbil real.
+
+## Logotip a les capçaleres i icona de l'app
+
+- [Alumne] Ha demanat mostrar el títol de cada pàgina a l'esquerra i el logo sense nom a la dreta, i utilitzar la imatge adjunta com a icona de l'app.
+- [IA] S'ha afegit la imatge de capçalera a Córrer, Historial i Resum, respectant la transparència del PNG.
+- [IA] S'han regenerat els recursos d'icona Android i iOS amb l'asset adjunt, centrat i sense deformar.
+- [IA] El build web, la sincronització Capacitor i el build APK Android han acabat correctament.
+- [IA] S'ha actualitzat `entrega/RunTrack-debug.apk` amb els nous recursos.
+- [Alumne] Pendent de comprovar visualment les capçaleres i la icona instal·lada en dispositiu.
+
+### Substitució dels recursos visuals
+
+- [Alumne] Ha indicat que la composició anterior no quedava bé i ha adjuntat fitxers separats per a la icona i la capçalera.
+- [IA] La icona Android/iOS ara es genera des de `app-icon.jpeg`, centrant i mantenint la proporció a cada mida.
+- [IA] Les capçaleres ara utilitzen `logo.png`, amb el fons transparent original.
+- [IA] El build web i el build APK Android han acabat correctament; s'ha actualitzat l'APK d'entrega.
+- [Alumne] Pendent de validar visualment el launcher i les capçaleres al dispositiu.

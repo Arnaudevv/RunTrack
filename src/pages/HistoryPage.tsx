@@ -18,6 +18,7 @@ import type { Run } from '../data/models';
 import { formatDistance, formatPace, formatTime } from '../data/format';
 import { getActiveSeconds } from '../data/timer';
 import RouteMap from '../components/RouteMap';
+import runTrackLogo from '../assets/app-header-logo.png';
 import './HistoryPage.css';
 
 interface HistoryPageProps {
@@ -79,7 +80,8 @@ const HistoryPage = ({ runs }: HistoryPageProps): ReactElement => {
     <IonPage>
     <IonHeader>
       <IonToolbar>
-        <IonTitle>Historial</IonTitle>
+        <IonTitle slot="start">Historial</IonTitle>
+        <img className="app-header-logo" slot="end" src={runTrackLogo} alt="Logotip RunTrack" />
       </IonToolbar>
     </IonHeader>
     <IonContent className="history-content">

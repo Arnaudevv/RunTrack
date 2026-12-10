@@ -16,6 +16,7 @@ import type { Run } from '../data/models';
 import { formatDistance, formatPace, formatTime } from '../data/format';
 import { getActiveSeconds } from '../data/timer';
 import RouteMap from '../components/RouteMap';
+import runTrackLogo from '../assets/app-header-logo.png';
 import './RunPage.css';
 
 interface RunPageProps {
@@ -36,7 +37,8 @@ function RunPage({ runs, now, onStart, onPause, onResume, onStop, onTakePhoto }:
     <IonPage>
       <IonHeader>
         <IonToolbar>
-          <IonTitle>Córrer</IonTitle>
+          <IonTitle slot="start">Córrer</IonTitle>
+          <img className="app-header-logo" slot="end" src={runTrackLogo} alt="Logotip RunTrack" />
         </IonToolbar>
       </IonHeader>
       <IonContent className="run-content">
@@ -76,10 +78,10 @@ function RunPage({ runs, now, onStart, onPause, onResume, onStop, onTakePhoto }:
                   <p className="run-metric-label">Ritme mitjà</p>
                 </div>
               </div>
-              <RouteMap points={activeRun.points} live />
               <IonButton className="run-photo-button" onClick={onTakePhoto}>
-                Fer foto
+                Fer foto 📷
               </IonButton>
+              <RouteMap points={activeRun.points} live />
               <div className="run-actions">
                 {activeRun.status === 'running' ? (
                   <IonButton className="run-button" size="large" onClick={() => onPause(activeRun.id)}>

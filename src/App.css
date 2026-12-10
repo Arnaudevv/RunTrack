@@ -15,6 +15,13 @@ ion-tab-bar {
   padding-top: env(safe-area-inset-top);
 }
 
+.app-header-logo {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-end: 0.5rem;
+  object-fit: contain;
+}
+
 .eyebrow {
   margin: 0;
   color: var(--color-accent);
