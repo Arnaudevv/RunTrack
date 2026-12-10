@@ -28,6 +28,10 @@
   gap: 0.75rem;
 }
 
+.history-heading ion-card-title {
+  --color: var(--color-text);
+}
+
 .history-status {
   --background: var(--color-accent-soft);
   --color: var(--color-accent);

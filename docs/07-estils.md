@@ -17,6 +17,8 @@ No s'han creat colors, radis ni tipus de lletra fora d'aquest fitxer.
 - Barra inferior Ionic: superfície fosca, text secundari i accent taronja per a la pestanya activa.
 - Targetes i estats buits: superfície, vora fina i cantonades mitjanes.
 - Títols i numeració gran: Poppins en pesos 700 i 600.
-- Mapa i panells futurs: radialment `--radius-lg`.
+- El mapa utilitza rajoles raster estàndard d'OpenStreetMap, amb atribució visible.
+- El traç actiu s'actualitza sobre una polilínia persistent i el mapa invalida la mida en actualitzar-se per reduir problemes de renderització.
+- El mapa actiu només recentra quan el darrer punt surt dels límits visibles; els mapes de l'historial ajusten el zoom a tota la ruta.
 - El títol de la sortida activa és blanc per garantir el contrast amb la superfície fosca.
 - Pausar/Reprendre i Aturar són botons grans, en dues columnes de la mateixa amplada; Pausar/Reprendre va a l'esquerra i Aturar a la dreta.

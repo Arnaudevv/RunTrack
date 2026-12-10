@@ -12,4 +12,5 @@ Si falla, el nom queda «Sortida sense nom».
 
 ## OpenStreetMap
 
-Les rajoles del mapa provenen de `tile.openstreetmap.org` i inclouen l'atribució visible.
+Les rajoles provenen de `tile.openstreetmap.org` i inclouen l'atribució visible d'OpenStreetMap.
+No cal una clau d'API ni s'ha afegit cap dependència. Cal connexió a internet i respectar la política d'ús de les rajoles d'OpenStreetMap.

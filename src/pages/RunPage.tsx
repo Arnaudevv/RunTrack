@@ -76,7 +76,7 @@ function RunPage({ runs, now, onStart, onPause, onResume, onStop, onTakePhoto }:
                   <p className="run-metric-label">Ritme mitjà</p>
                 </div>
               </div>
-              <RouteMap points={activeRun.points} />
+              <RouteMap points={activeRun.points} live />
               <IonButton className="run-photo-button" onClick={onTakePhoto}>
                 Fer foto
               </IonButton>

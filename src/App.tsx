@@ -176,7 +176,7 @@ function App(): ReactElement {
                   (location.time - new Date(previousPoint.time).getTime()) / 1000,
                 );
                 if (distanceIncrease / elapsedSeconds > 15) {
-                  distanceIncrease = 0;
+                  return run;
                 }
               }
 

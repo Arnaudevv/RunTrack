@@ -73,3 +73,20 @@ Decisions:
 - [IA] S'han fet més grans els controls Pausar/Reprendre i Aturar; comparteixen l'amplada disponible, amb Pausar/Reprendre a l'esquerra i Aturar a la dreta.
 - [IA] El build web ha passat després d'aquestes correccions i s'ha sincronitzat Android.
 - [Alumne] Pendent de tornar a instal·lar i provar les fotos a l'Historial i l'aspecte dels controls al mòbil.
+
+## Canvi d'estil i estabilitat del mapa
+
+- [Alumne] Ha demanat una aparença del mapa més minimalista i ha informat que el mapa actiu sovint es dibuixa a trossos.
+- [IA] S'ha canviat la capa base a CARTO dark, mantenint Leaflet i sense afegir dependències.
+- [IA] S'ha canviat el traç perquè la polilínia persistent actualitzi els seus punts sense eliminar-la i recrear-la a cada ubicació.
+- [IA] El mapa actiu invalida la mida i només es desplaça quan el punt surt de la vista; l'historial manté l'ajust als límits de la ruta.
+- [IA] S'ha corregit el filtre perquè un salt impossible no s'afegeixi a la ruta visual.
+- [Alumne] Pendent de verificar l'aspecte i el traç en un dispositiu real.
+
+## Retorn a les rajoles estàndard
+
+- [Alumne] Ha informat que la capa CARTO mostra un requisit de clau d'API i ha demanat tornar a l'estil anterior, mantenint la millora del traç.
+- [IA] S'ha restaurat la capa `tile.openstreetmap.org` sense clau d'API.
+- [IA] S'han mantingut la polilínia persistent, el recentrat només quan cal i el rebuig dels salts impossibles.
+- [IA] El build web i la sincronització Android han acabat correctament.
+- [Alumne] Pendent de validar al mòbil que les rajoles carreguen i el traç actiu es manté estable.
