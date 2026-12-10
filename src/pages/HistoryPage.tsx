@@ -5,6 +5,7 @@ import {
   IonCardHeader,
   IonCardTitle,
   IonContent,
+  IonButton,
   IonHeader,
   IonPage,
   IonTitle,
@@ -23,6 +24,7 @@ import './HistoryPage.css';
 
 interface HistoryPageProps {
   runs: Run[];
+  onDeleteRun: (runId: string) => Promise<void>;
 }
 
 interface HistoryPhotoProps {
@@ -73,8 +75,19 @@ function HistoryPhoto({ path }: HistoryPhotoProps): ReactElement {
   );
 }
 
-const HistoryPage = ({ runs }: HistoryPageProps): ReactElement => {
+const HistoryPage = ({ runs, onDeleteRun }: HistoryPageProps): ReactElement => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Run | null>(null);
+
+  const confirmDeletion = async () => {
+    if (!deleteTarget) {
+      return;
+    }
+
+    await onDeleteRun(deleteTarget.id);
+    setExpandedId(null);
+    setDeleteTarget(null);
+  };
 
   return (
     <IonPage>
@@ -144,9 +157,53 @@ const HistoryPage = ({ runs }: HistoryPageProps): ReactElement => {
                     </div>
                   )}
                 </IonCardContent>
+                {isExpanded && run.status === 'finished' && (
+                  <IonButton
+                    className="history-delete-button"
+                    color="danger"
+                    expand="block"
+                    onClick={event => {
+                      event.stopPropagation();
+                      setDeleteTarget(run);
+                    }}
+                  >
+                    Borrar
+                  </IonButton>
+                )}
               </IonCard>
             );
           })}
+        </div>
+      )}
+      {deleteTarget && (
+        <div className="history-modal-backdrop">
+          <div
+            className="history-delete-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="history-delete-title"
+          >
+            <h2 id="history-delete-title">Eliminar sortida?</h2>
+            <p>
+              S’eliminarà «{deleteTarget.name}» i les seves fotos. Aquesta acció no es pot desfer.
+            </p>
+            <div className="history-modal-actions">
+              <IonButton
+                className="history-modal-button"
+                fill="outline"
+                onClick={() => setDeleteTarget(null)}
+              >
+                Cancel·lar
+              </IonButton>
+              <IonButton
+                className="history-modal-button"
+                color="danger"
+                onClick={() => void confirmDeletion()}
+              >
+                Eliminar
+              </IonButton>
+            </div>
+          </div>
         </div>
       )}
     </IonContent>

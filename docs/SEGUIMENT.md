@@ -115,3 +115,12 @@ Decisions:
 - [IA] Les capçaleres ara utilitzen `logo.png`, amb el fons transparent original.
 - [IA] El build web i el build APK Android han acabat correctament; s'ha actualitzat l'APK d'entrega.
 - [Alumne] Pendent de validar visualment el launcher i les capçaleres al dispositiu.
+
+## Eliminació de sortides de l'Historial
+
+- [Alumne] Ha demanat eliminar sortides des de la targeta, amb botó vermell i confirmació o cancel·lació en un modal.
+- [Alumne] Ha decidit conservar l'expansió actual amb mapa i fotos, i afegir el botó Borrar a sota.
+- [IA] En expandir una sortida finalitzada, es mostra el botó Borrar a tota l'amplada, amb 12 px de separació.
+- [IA] El modal permet confirmar o cancel·lar; confirmar elimina la sortida i també intenta esborrar-ne les fotos locals.
+- [IA] Les sortides actives no es poden eliminar perquè l'enregistrament continua actiu.
+- [IA] Els builds web i Android han passat i s'ha generat una nova APK; verificació manual pendent.

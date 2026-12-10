@@ -357,6 +357,36 @@ function App(): ReactElement {
     })();
   };
 
+  const deleteRun = async (runId: string) => {
+    const runToDelete = runs.find(run => run.id === runId);
+    if (!runToDelete) {
+      return;
+    }
+
+    if (runToDelete.status !== 'finished') {
+      setToastMessage('Atura la sortida abans d’eliminar-la de l’historial.');
+      setShowToast(true);
+      return;
+    }
+
+    setRuns(previous => previous.filter(run => run.id !== runId));
+    const photoDeletionResults = await Promise.allSettled(
+      runToDelete.photos.map(photo =>
+        Filesystem.deleteFile({ path: photo.path, directory: Directory.Data }),
+      ),
+    );
+    const failedPhotoDeletions = photoDeletionResults.filter(
+      result => result.status === 'rejected',
+    ).length;
+
+    setToastMessage(
+      failedPhotoDeletions > 0
+        ? `Sortida eliminada, però no s’han pogut esborrar ${failedPhotoDeletions} fotos.`
+        : 'Sortida eliminada.',
+    );
+    setShowToast(true);
+  };
+
   return (
     <IonApp>
       <IonReactRouter>
@@ -373,7 +403,9 @@ function App(): ReactElement {
                 onTakePhoto={takePhoto}
               />
             )} />
-            <Route exact path="/history" render={() => <HistoryPage runs={runs} />} />
+            <Route exact path="/history" render={() => (
+              <HistoryPage runs={runs} onDeleteRun={deleteRun} />
+            )} />
             <Route exact path="/summary" render={() => <SummaryPage runs={runs} />} />
             <Route exact path="/">
               <Redirect to="/run" />
