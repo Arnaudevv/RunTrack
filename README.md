@@ -75,13 +75,23 @@ npx cap sync ios
 npx cap open ios
 ```
 
-## Location, privacy, and network
+## Permissions, notifications, privacy, and network
 
-Run records are stored in the app's local storage. Captured photos are stored in the app's private data directory. Location and camera permissions are requested when the related feature is started.
+Run records are stored in the app's local storage. Captured photos are stored in the app's private data directory.
 
-Background tracking uses a foreground location service on Android and the location background mode on iOS. Force-stopping the app from the system task manager stops the recording.
+### Permissions
 
-Map tiles, weather, and reverse geocoding require an internet connection. OpenStreetMap tiles are used without an API key and are displayed with attribution. Weather and place names fall back when their services are unavailable.
+- **Location:** Requested when a run starts. Background location is used to keep recording the route while the screen is locked. If location access is denied, the timer can continue, but RunTrack cannot record the route or calculate distance from GPS.
+- **Camera:** Requested when you take a photo. Without camera access, taking a photo is unavailable; the run itself can continue.
+- **Notifications:** RunTrack checks for notification permission when a run starts and requests it if needed. On Android 13 and later, Android requires permission to show notifications. If permission is denied, the run can still be recorded, but local alerts may not be shown.
+
+On Android, an ongoing foreground-service notification indicates that location tracking is active. RunTrack also schedules local notifications when each kilometre is completed and when a run ends.
+
+Force-stopping the app from the system task manager stops background recording.
+
+### Network services
+
+Map tiles, weather, and reverse geocoding require an internet connection. OpenStreetMap tiles are used without an API key and are displayed with attribution. RunTrack sends location coordinates to Open-Meteo for weather and Nominatim for place names; these services may be unavailable or return no result.
 
 ## Project documentation
 
