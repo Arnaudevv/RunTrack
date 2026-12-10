@@ -1,0 +1,64 @@
+:root {
+  /* ---------- COLORS ---------- */
+  --color-bg: #0f0f0f;
+  --color-surface: #161616;
+  --color-surface-2: #1e1e1e;
+  --color-border: #2a2a2a;
+
+  --color-text: #ffffff;
+  --color-text-secondary: #9d9d9d;
+  --color-text-muted: #565656;
+
+  --color-accent: #e06418;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: rgba(224, 100, 24, 0.15);
+
+  --color-danger: #e5484d;
+
+  /* ---------- BORDER RADIUS ---------- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* ---------- TIPOGRAFIA ---------- */
+  --font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-display: 3rem;
+
+  /* ---------- PONT AMB IONIC (només enllaça els tokens) ---------- */
+  --ion-font-family: var(--font-family);
+  --ion-background-color: var(--color-bg);
+  --ion-text-color: var(--color-text);
+  --ion-border-color: var(--color-border);
+  --ion-card-background: var(--color-surface);
+  --ion-toolbar-background: var(--color-surface);
+  --ion-tab-bar-background: var(--color-surface);
+  --ion-tab-bar-color: var(--color-text-secondary);
+  --ion-tab-bar-color-selected: var(--color-accent);
+
+  --ion-color-primary: #e06418;
+  --ion-color-primary-rgb: 224, 100, 24;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c55815;
+  --ion-color-primary-tint: #e6752c;
+
+  --ion-color-danger: #e5484d;
+  --ion-color-danger-rgb: 229, 72, 77;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ca3f44;
+  --ion-color-danger-tint: #e85a5f;
+}

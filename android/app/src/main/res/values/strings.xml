@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">RunTrack</string>
+    <string name="title_activity_main">RunTrack</string>
+    <string name="package_name">com.runtrack.app</string>
+    <string name="custom_url_scheme">com.runtrack.app</string>
+</resources>

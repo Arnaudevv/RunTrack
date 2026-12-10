@@ -1,0 +1,128 @@
+.run-content {
+  --background: var(--color-bg);
+  --color: var(--color-text);
+}
+
+.run-intro {
+  padding: 1.25rem 1rem 0.5rem;
+}
+
+.run-intro h1,
+.history-intro h1,
+.summary-intro h1 {
+  margin: 0.25rem 0 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.run-card {
+  margin: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.run-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.run-heading ion-card-title {
+  color: var(--color-text);
+}
+
+.run-status {
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  padding: 0.35rem 0.65rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.run-status.is-paused {
+  color: var(--color-text-secondary);
+  background: var(--color-surface-2);
+}
+
+.run-weather {
+  --background: var(--color-surface-2);
+  --color: var(--color-text-secondary);
+  border-radius: var(--radius-xs);
+}
+
+.run-time-caption,
+.run-metric-label {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.run-time-value {
+  margin: 0.25rem 0 1rem;
+  color: var(--color-text);
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-bold);
+}
+
+.run-metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.run-metric-value {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.run-map-placeholder {
+  min-height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.run-photo-button {
+  --border-radius: var(--radius-pill);
+  display: block;
+  margin: 0.75rem auto 0;
+  font-weight: var(--font-weight-semibold);
+  text-transform: none;
+}
+
+.run-actions {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.run-button,
+.run-start-button {
+  --border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-semibold);
+  text-transform: none;
+}
+
+.run-button {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.run-start-button {
+  display: block;
+  margin: 1rem auto;
+}
