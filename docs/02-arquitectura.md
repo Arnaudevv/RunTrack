@@ -2,10 +2,10 @@
 
 ## Estructura
 
-- `src/App.tsx`: enrutament i pestanyes principals.
+- `src/App.tsx`: enrutament, estat de les sortides, persistència, permisos i integració amb els plugins natius.
 - `src/pages/`: pàgines principals de la interfície.
 - `src/components/`: mapa Leaflet reutilitzable.
-- `src/data/`: model, formats, cronòmetre i càlcul Haversine.
+- `src/data/`: model, formats, cronòmetre, recuperació amb checkpoint i càlcul Haversine.
 - `src/services/`: serveis d'Open-Meteo i Nominatim.
 - `src/theme/variables.css`: variables globals de tema i tipografia.
 - `src/main.tsx`: inicialització de Ionic i React.
@@ -17,6 +17,10 @@ Ionic React proporciona els components de la interfície; React Router gestiona 
 
 ## Flux de dades
 
-L'estat dels sortides viu a `App.tsx`, es guarda a `localStorage` i baixa per props a les pàgines.
-El watcher natiu afegeix punts al sortir una ubicació; els punts amb poca precisió o salts impossibles s'ignoren.
-Les fotos es guarden al Directory.Data del dispositiu i només la ruta queda al model persistit.
+L'estat de les sortides viu a `App.tsx`, es guarda a `localStorage` i baixa per props a les pàgines.
+El watcher natiu s'inicia en començar o reprendre una sortida i s'atura en pausar-la o finalitzar-la.
+Cada tram reprès comença amb un punt de referència nou; no es calcula distància ni es dibuixa una línia a través de la pausa.
+Els punts amb precisió baixa, salts impossibles o desplaçaments insignificants s'ignoren.
+Un checkpoint del temps actiu permet excloure el temps en què l'app ha estat tancada; en recuperar una sortida que estava en curs, el seguiment GPS es torna a iniciar. Les sortides pausades es mantenen en pausa.
+Les fotos es guarden al `Directory.Data` del dispositiu i només la seva ruta queda al model persistit.
+La pantalla d'inici s'oculta després de dos segons com a mínim i quan el logotip està carregat.

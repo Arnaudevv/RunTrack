@@ -34,26 +34,37 @@ function RouteMap({ points, photos = [], live = false }: RouteMapProps): ReactEl
     }
 
     map.invalidateSize(false);
-    let routeLine: L.Polyline | undefined;
+    const routeLines: L.Polyline[] = [];
     map.eachLayer(layer => {
       if (layer instanceof L.CircleMarker) {
         map.removeLayer(layer);
       } else if (layer instanceof L.Polyline) {
-        routeLine = layer;
+        routeLines.push(layer);
       }
     });
 
-    const coordinates = points.map(point => [point.lat, point.lng] as [number, number]);
-    if (coordinates.length > 0) {
+    const coordinateSegments: [number, number][][] = [];
+    points.forEach(point => {
+      if (coordinateSegments.length === 0 || point.startsNewSegment) {
+        coordinateSegments.push([]);
+      }
+      coordinateSegments[coordinateSegments.length - 1].push([point.lat, point.lng]);
+    });
+
+    coordinateSegments.forEach((coordinates, index) => {
+      const routeLine = routeLines[index];
       if (routeLine) {
         routeLine.setLatLngs(coordinates);
       } else {
-        routeLine = L.polyline(coordinates, {
+        L.polyline(coordinates, {
           color: '#e06418',
           weight: 4,
         }).addTo(map);
       }
-    }
+    });
+    routeLines.slice(coordinateSegments.length).forEach(routeLine => {
+      map.removeLayer(routeLine);
+    });
 
     photos.forEach(photo => {
       if (photo.lat === 0 && photo.lng === 0) {
@@ -68,6 +79,7 @@ function RouteMap({ points, photos = [], live = false }: RouteMapProps): ReactEl
       }).addTo(map);
     });
 
+    const coordinates = coordinateSegments.flat();
     if (coordinates.length > 0) {
       const lastCoordinate = coordinates[coordinates.length - 1];
       if (live) {

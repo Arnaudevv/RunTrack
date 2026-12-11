@@ -21,6 +21,23 @@
   background: var(--color-surface);
 }
 
+.history-card-toggle {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-card-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
+
 .history-heading {
   display: flex;
   align-items: center;
@@ -83,7 +100,6 @@
 .history-delete-button {
   width: 100%;
   margin: 0.75rem 0 0;
-  /* --border-radius: var(--radius-pill); */
   border-radius: 0px;
   font-weight: var(--font-weight-semibold);
   text-transform: none;
@@ -96,7 +112,7 @@
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: var(--color-bg);
+  background: rgba(15, 15, 15, 0.78);
 }
 
 .history-delete-modal {

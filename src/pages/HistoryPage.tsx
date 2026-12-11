@@ -13,7 +13,7 @@ import {
 } from '@ionic/react';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactElement } from 'react';
 import type { Run } from '../data/models';
 import { formatDistance, formatPace, formatTime } from '../data/format';
@@ -78,6 +78,8 @@ function HistoryPhoto({ path }: HistoryPhotoProps): ReactElement {
 const HistoryPage = ({ runs, onDeleteRun }: HistoryPageProps): ReactElement => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Run | null>(null);
+  const deleteButtonRefs = useRef(new Map<string, HTMLIonButtonElement>());
+  const deleteDialogRef = useRef<HTMLDivElement | null>(null);
 
   const confirmDeletion = async () => {
     if (!deleteTarget) {
@@ -88,6 +90,48 @@ const HistoryPage = ({ runs, onDeleteRun }: HistoryPageProps): ReactElement => {
     setExpandedId(null);
     setDeleteTarget(null);
   };
+
+  const cancelDeletion = () => {
+    const targetId = deleteTarget?.id;
+    setDeleteTarget(null);
+    if (targetId) {
+      window.requestAnimationFrame(() => {
+        deleteButtonRefs.current.get(targetId)?.focus();
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (!deleteTarget) {
+      return;
+    }
+
+    const dialog = deleteDialogRef.current;
+    const buttons = dialog?.querySelectorAll<HTMLIonButtonElement>('ion-button:not([disabled])');
+    const firstButton = buttons?.[0];
+    const lastButton = buttons?.[buttons.length - 1];
+    firstButton?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        cancelDeletion();
+        return;
+      }
+      if (event.key !== 'Tab' || !firstButton || !lastButton) {
+        return;
+      }
+      if (event.shiftKey && document.activeElement === firstButton) {
+        event.preventDefault();
+        lastButton.focus();
+      } else if (!event.shiftKey && document.activeElement === lastButton) {
+        event.preventDefault();
+        firstButton.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [deleteTarget]);
 
   return (
     <IonPage>
@@ -114,7 +158,11 @@ const HistoryPage = ({ runs, onDeleteRun }: HistoryPageProps): ReactElement => {
             const isExpanded = expandedId === run.id;
             const endTime = run.endTime ? new Date(run.endTime).getTime() : Date.now();
             const runSeconds = getActiveSeconds(
-              { startTime: run.startTime, pausedSeconds: run.pausedSeconds, pausedAt: null },
+              {
+                startTime: run.startTime,
+                pausedSeconds: run.pausedSeconds,
+                pausedAt: run.status === 'paused' ? run.pausedAt : null,
+              },
               endTime,
             );
 
@@ -122,29 +170,38 @@ const HistoryPage = ({ runs, onDeleteRun }: HistoryPageProps): ReactElement => {
               <IonCard
                 className={`history-card${isExpanded ? ' is-expanded' : ''}`}
                 key={run.id}
-                onClick={() => setExpandedId(isExpanded ? null : run.id)}
               >
-                <IonCardHeader>
-                  <div className="history-heading">
-                    <IonCardTitle>{run.name}</IonCardTitle>
-                    <IonBadge className="history-status">{run.status === 'finished' ? 'Finalitzada' : 'Activa'}</IonBadge>
-                  </div>
-                </IonCardHeader>
-                <IonCardContent>
-                  <p className="history-date">
-                    {new Date(run.startTime).toLocaleString('ca-ES', { dateStyle: 'short', timeStyle: 'short' })}
-                  </p>
-                  <div className="history-metrics">
-                    <span>{formatDistance(run.distanceMeters)} km</span>
-                    <span>{formatTime(runSeconds)}</span>
-                    <span>{formatPace(run.distanceMeters, runSeconds)} min/km</span>
-                  </div>
-                  {run.weather && (
-                    <p className="history-weather">
-                      {run.weather.temperature} °C · Vent {run.weather.windSpeed} km/h
+                <button
+                  type="button"
+                  className="history-card-toggle"
+                  aria-expanded={isExpanded}
+                  aria-controls={isExpanded ? `history-details-${run.id}` : undefined}
+                  onClick={() => setExpandedId(isExpanded ? null : run.id)}
+                >
+                  <IonCardHeader>
+                    <div className="history-heading">
+                      <IonCardTitle>{run.name}</IonCardTitle>
+                      <IonBadge className="history-status">{run.status === 'finished' ? 'Finalitzada' : 'Activa'}</IonBadge>
+                    </div>
+                  </IonCardHeader>
+                  <IonCardContent>
+                    <p className="history-date">
+                      {new Date(run.startTime).toLocaleString('ca-ES', { dateStyle: 'short', timeStyle: 'short' })}
                     </p>
-                  )}
-                  {isExpanded && (
+                    <div className="history-metrics">
+                      <span>{formatDistance(run.distanceMeters)} km</span>
+                      <span>{formatTime(runSeconds)}</span>
+                      <span>{formatPace(run.distanceMeters, runSeconds)} min/km</span>
+                    </div>
+                    {run.weather && (
+                      <p className="history-weather">
+                        {run.weather.temperature} °C · Vent {run.weather.windSpeed} km/h
+                      </p>
+                    )}
+                  </IonCardContent>
+                </button>
+                {isExpanded && (
+                  <IonCardContent id={`history-details-${run.id}`} className="history-expanded-content">
                     <div className="history-details">
                       <RouteMap points={run.points} photos={run.photos} />
                       {run.photos.length > 0 && (
@@ -155,19 +212,23 @@ const HistoryPage = ({ runs, onDeleteRun }: HistoryPageProps): ReactElement => {
                         </div>
                       )}
                     </div>
-                  )}
-                </IonCardContent>
+                  </IonCardContent>
+                )}
                 {isExpanded && run.status === 'finished' && (
                   <IonButton
+                    ref={element => {
+                      if (element) {
+                        deleteButtonRefs.current.set(run.id, element);
+                      } else {
+                        deleteButtonRefs.current.delete(run.id);
+                      }
+                    }}
                     className="history-delete-button"
                     color="danger"
                     expand="block"
-                    onClick={event => {
-                      event.stopPropagation();
-                      setDeleteTarget(run);
-                    }}
+                    onClick={() => setDeleteTarget(run)}
                   >
-                    Borrar
+                    Eliminar
                   </IonButton>
                 )}
               </IonCard>
@@ -182,16 +243,18 @@ const HistoryPage = ({ runs, onDeleteRun }: HistoryPageProps): ReactElement => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="history-delete-title"
+            aria-describedby="history-delete-description"
+            ref={deleteDialogRef}
           >
             <h2 id="history-delete-title">Eliminar sortida?</h2>
-            <p>
+            <p id="history-delete-description">
               S’eliminarà «{deleteTarget.name}» i les seves fotos. Aquesta acció no es pot desfer.
             </p>
             <div className="history-modal-actions">
               <IonButton
                 className="history-modal-button"
                 fill="outline"
-                onClick={() => setDeleteTarget(null)}
+                onClick={cancelDeletion}
               >
                 Cancel·lar
               </IonButton>

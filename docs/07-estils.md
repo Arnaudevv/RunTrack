@@ -2,8 +2,8 @@
 
 ## Sistema visual
 
-RunTrack usa exclusivament els tokens definits a `src/theme/variables.css`.
-No s'han creat colors, radis ni tipus de lletra fora d'aquest fitxer.
+Els colors, radis, pesos i mides tipogràfiques principals es defineixen com a tokens a `src/theme/variables.css` i es reutilitzen als estils de les pàgines.
+Alguns elements visuals específics, com la capa semitransparent del diàleg i els colors de les capes Leaflet, es declaren directament al component o al full d'estils corresponent.
 
 ## Conveni de noms
 
@@ -24,3 +24,5 @@ No s'han creat colors, radis ni tipus de lletra fora d'aquest fitxer.
 - Pausar/Reprendre i Aturar són botons grans, en dues columnes de la mateixa amplada; Pausar/Reprendre va a l'esquerra i Aturar a la dreta.
 - La pantalla inicial de càrrega utilitza el gris `--color-surface-2`, el logotip i el nom RunTrack en blanc amb Poppins.
 - Les capçaleres posen el títol a l'esquerra i `app-header-logo.png` a la dreta, conservant la transparència del PNG.
+- Les targetes de l'Historial s'expandeixen amb un botó accessible i indiquen l'estat amb `aria-expanded`.
+- El diàleg d'eliminació enfosqueix el fons, captura el focus i es pot cancel·lar amb Escape.

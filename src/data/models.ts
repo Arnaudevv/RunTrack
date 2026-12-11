@@ -3,6 +3,7 @@ export interface RunPoint {
   lng: number;
   time: string;
   accuracy: number;
+  startsNewSegment?: boolean;
 }
 
 export interface RunPhoto {
@@ -28,6 +29,7 @@ export interface Run {
   status: 'running' | 'paused' | 'finished';
   distanceMeters: number;
   weather: Weather | null;
+  weatherResolved?: boolean;
   points: RunPoint[];
   photos: RunPhoto[];
   notifiedKilometers: number;

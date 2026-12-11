@@ -13,9 +13,10 @@ RunTrack records running sessions, including route, distance, active time, pace,
 ## Features
 
 - Start, pause, resume, and finish a run.
-- Record GPS routes in the background, including while the screen is locked.
+- Pause GPS tracking during breaks and start a separate route segment when tracking resumes.
+- Restore a running session and restart GPS tracking when the app is reopened; paused sessions remain paused.
 - Track distance and average pace from location points.
-- Capture photos and associate them with a run and its location.
+- Capture photos and associate them with a run and, when available, its latest GPS position.
 - Browse completed runs with their route, photos, and weather details.
 - Review total distance, time, average pace, and best pace.
 - Receive local notifications for completed kilometres and run summaries.
@@ -31,7 +32,7 @@ RunTrack records running sessions, including route, distance, active time, pace,
 
 ## Requirements
 
-- Node.js and npm
+- Node.js 22.12+ and npm
 - Android Studio and an Android SDK for Android builds
 - macOS and Xcode for iOS builds
 
@@ -41,8 +42,11 @@ Install dependencies and start the web development server:
 
 ```bash
 npm install
+npm test
 npm run dev
 ```
+
+`npm test` runs six focused unit tests covering active-time calculations and recovery, formatting, route segments, valid GPS movement, and rejected GPS points.
 
 ## Run on Android
 
@@ -87,11 +91,11 @@ Run records are stored in the app's local storage. Captured photos are stored in
 
 On Android, an ongoing foreground-service notification indicates that location tracking is active. RunTrack also schedules local notifications when each kilometre is completed and when a run ends.
 
-Force-stopping the app from the system task manager stops background recording.
+If the app is closed during an active run, the saved time checkpoint excludes the closed interval when the run is restored. The GPS watcher restarts at a new route segment. Force-stopping the app stops GPS updates until it is opened again. Photos are kept in the app's private data directory; a photo taken before a GPS fix has no mapped location.
 
-### Network services
+### Network services and privacy
 
-Map tiles, weather, and reverse geocoding require an internet connection. OpenStreetMap tiles are used without an API key and are displayed with attribution. RunTrack sends location coordinates to Open-Meteo for weather and Nominatim for place names; these services may be unavailable or return no result.
+Map tiles, weather, and reverse geocoding require an internet connection. OpenStreetMap tiles are used without an API key and are displayed with attribution. Loading map tiles reveals the viewed map area to the tile provider. RunTrack sends a run's first valid location to Open-Meteo for weather and Nominatim for a place name. These third-party services may be unavailable or return no result. Run records are otherwise stored locally; RunTrack does not use its own server.
 
 ## Project documentation
 

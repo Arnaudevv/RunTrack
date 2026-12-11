@@ -64,7 +64,13 @@ function RunPage({ runs, now, onStart, onPause, onResume, onStop, onTakePhoto }:
             </IonCardHeader>
             <IonCardContent>
               <div className="run-badges">
-                <IonBadge className="run-weather">Sense temps</IonBadge>
+                <IonBadge className="run-weather">
+                  {activeRun.weather
+                    ? `${activeRun.weather.temperature} °C · Vent ${activeRun.weather.windSpeed} km/h`
+                    : activeRun.weatherResolved === false
+                      ? activeRun.points.length === 0 ? 'Esperant ubicació' : 'Carregant temps...'
+                      : 'Temps no disponible'}
+                </IonBadge>
               </div>
               <p className="run-time-caption">Temps actiu</p>
               <p className="run-time-value" aria-live="off">{formatTime(activeSeconds)}</p>

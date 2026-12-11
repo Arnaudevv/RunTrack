@@ -36,12 +36,9 @@ const SummaryPage = ({ runs }: SummaryPageProps): ReactElement => {
         return activeSeconds / (run.distanceMeters / 1000);
       })
       .filter((pace): pace is number => pace !== null);
-    const averagePace = paces.length > 0
-      ? paces.reduce((total, pace) => total + pace, 0) / paces.length
-      : 0;
     const bestPace = paces.length > 0 ? Math.min(...paces) : 0;
 
-    return { finishedRuns, totalDistance, totalSeconds, averagePace, bestPace };
+    return { finishedRuns, totalDistance, totalSeconds, bestPace };
   }, [runs]);
 
   return (
